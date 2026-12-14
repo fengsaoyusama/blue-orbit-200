@@ -14,6 +14,8 @@
 
 使用支持 WebGL 的浏览器打开 `index.html` 即可。三维场景、贴图和脚本随页面载入。点击右上角「看短片」可在展厅中观看 60 秒概念片。离线观看时将 `blue-orbit.mp4` 和网页保存在同一文件夹。
 
+在线默认播放约 5 MB 的流畅版，播放器左上角可以切换到 1080p 高清版。
+
 ## 素材与技术
 
 - 地球表面来自 Reto Stöckli（NASA/GSFC）的 [Blue Marble](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/)。

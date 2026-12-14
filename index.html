@@ -64,6 +64,7 @@ dialog p{line-height:1.75;font-size:14px;margin:8px 0;color:#e2edf9}
 #movie{width:min(92vw,147dvh);padding:0;overflow:hidden;background:black}
 #movie video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 #movie button{background:#070e18b8}
+#quality{position:absolute;top:8px;left:9px;z-index:1;font-size:13px;height:38px;border:1px solid #ffffff40}
 @media(max-width:860px){.name{display:none}footer{justify-content:space-between}.pad{position:static;transform:none}}
 @media(max-width:585px){
  header{top:max(15px,env(safe-area-inset-top))}.brand{gap:7px}.brand svg{width:35px;height:35px}h1{font-size:17px}
@@ -114,15 +115,26 @@ dialog p{line-height:1.75;font-size:14px;margin:8px 0;color:#e2edf9}
 <p>在手机上滑动环顾，轻点地面前进，长按底部方向按钮连续移动。横屏可看到更宽的视野。</p>
 <p class="note">这是 200 平方米的空间概念演示，展项为陈列模型。地球表面影像由 Reto Stöckli（NASA / GSFC）提供，云层来自 Three.js 示例。</p>
 </dialog>
-<dialog id="movie" aria-label="蓝星航站宣传片"><button class="close" aria-label="关闭短片">×</button><video playsinline controls preload="none" aria-label="蓝星航站一分钟概念宣传片"></video></dialog>
+<dialog id="movie" aria-label="蓝星航站宣传片"><button class="close" aria-label="关闭短片">×</button><button id="quality">切换高清</button><video playsinline controls preload="none" aria-label="蓝星航站一分钟概念宣传片"></video></dialog>
 </main>
 <script>
 const byId=id=>document.getElementById(id),video=document.querySelector('video'),dlg=byId('movie');
 const pauseTour=()=>{if(byId('bo-tour').textContent==='暂停漫游')byId('bo-tour').click()};
 byId('help').onclick=()=>{pauseTour();byId('guide').showModal()};
-byId('film').onclick=()=>{pauseTour();if(!dlg.open)dlg.showModal();if(!video.src)video.src='blue-orbit.mp4';video.play().catch(()=>{})};
-if(location.hash==='#film'&&!byId('film').hidden){dlg.showModal();video.preload='metadata';video.src='blue-orbit.mp4';video.poster='cover.jpg'}
-video.addEventListener('error',()=>{if(!video.dataset.retry){video.dataset.retry='1';video.src='https://fengsaoyusama.github.io/blue-orbit-200/blue-orbit.mp4';video.play().catch(()=>{})}})
+const local=location.protocol==='file:',quality=byId('quality');
+quality.hidden=local;
+let hd=local;
+function pickVideo(res,autoplay,position=0){
+ hd=res;
+ quality.textContent=hd?'切换流畅':'切换高清';
+ video.src=hd?'blue-orbit.mp4':'preview.mp4';
+ if(position>0&&position<59.9)video.currentTime=position;
+ if(autoplay)video.play().catch(()=>{})
+}
+quality.onclick=()=>pickVideo(!hd,true,video.currentTime);
+byId('film').onclick=()=>{pauseTour();if(!dlg.open)dlg.showModal();if(!video.src)pickVideo(hd,true);else video.play().catch(()=>{})};
+if(location.hash==='#film'&&!byId('film').hidden){dlg.showModal();video.preload='metadata';pickVideo(hd,false);if(!local)video.poster='cover.jpg'}
+video.addEventListener('error',()=>{if(!video.dataset.retry){video.dataset.retry='1';video.src=local?'https://fengsaoyusama.github.io/blue-orbit-200/preview.mp4':hd?'preview.mp4':'blue-orbit.mp4';video.play().catch(()=>{})}})
 dlg.onclose=()=>video.pause();
 for(let d of document.querySelectorAll('dialog')){
  d.querySelector('.close').onclick=()=>d.close();
