@@ -1,6 +1,6 @@
 # 蓝星航站 · BLUE ORBIT
 
-[进入三维展厅](https://fengsaoyusama.github.io/blue-orbit-200/)
+[进入三维展厅](https://fengsaoyusama.github.io/blue-orbit-200/)　·　[观看一分钟概念片](https://fengsaoyusama.github.io/blue-orbit-200/#film)
 
 ![蓝星航站入口](cover.jpg)
 
@@ -12,7 +12,7 @@
 - 电脑可用 W、A、S、D 行走，拖动鼠标环顾。左右方向键转身，上下方向键进退。
 - 手机可滑动环顾，点地面前进，或按住方向按钮连续移动。推荐横屏观看。
 
-使用支持 WebGL 的浏览器打开 `index.html` 即可。三维场景、贴图和脚本随页面载入。
+使用支持 WebGL 的浏览器打开 `index.html` 即可。三维场景、贴图和脚本随页面载入。点击右上角「看短片」可在展厅中观看 60 秒概念片。离线观看时将 `blue-orbit.mp4` 和网页保存在同一文件夹。
 
 ## 素材与技术
 

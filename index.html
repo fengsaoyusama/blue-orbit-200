@@ -87,7 +87,7 @@ dialog p{line-height:1.75;font-size:14px;margin:8px 0;color:#e2edf9}
 <div><h1>蓝星航站</h1><span>BLUE ORBIT</span></div>
 </div>
 <nav aria-label="展厅工具">
-<button id="film" hidden><svg viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z"/></svg>看短片</button>
+<button id="film"><svg viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z"/></svg>看短片</button>
 <button id="help" aria-label="操作指南" title="操作指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 8a3.2 3 0 1 1 5 3c-2 1-2 2-2 2.8m0 3.5v.1"/></svg></button>
 <button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button>
 </nav>
@@ -120,7 +120,9 @@ dialog p{line-height:1.75;font-size:14px;margin:8px 0;color:#e2edf9}
 const byId=id=>document.getElementById(id),video=document.querySelector('video'),dlg=byId('movie');
 const pauseTour=()=>{if(byId('bo-tour').textContent==='暂停漫游')byId('bo-tour').click()};
 byId('help').onclick=()=>{pauseTour();byId('guide').showModal()};
-byId('film').onclick=()=>{pauseTour();dlg.showModal();if(!video.src)video.src='blue-orbit.mp4';video.play().catch(()=>{})};
+byId('film').onclick=()=>{pauseTour();if(!dlg.open)dlg.showModal();if(!video.src)video.src='blue-orbit.mp4';video.play().catch(()=>{})};
+if(location.hash==='#film'&&!byId('film').hidden){dlg.showModal();video.preload='metadata';video.src='blue-orbit.mp4';video.poster='cover.jpg'}
+video.addEventListener('error',()=>{if(!video.dataset.retry){video.dataset.retry='1';video.src='https://fengsaoyusama.github.io/blue-orbit-200/blue-orbit.mp4';video.play().catch(()=>{})}})
 dlg.onclose=()=>video.pause();
 for(let d of document.querySelectorAll('dialog')){
  d.querySelector('.close').onclick=()=>d.close();
